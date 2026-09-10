@@ -1,4 +1,5 @@
 #include "mainwindow.h"
+#include <QDebug>
 
 #include "ElaCheckBox.h"
 #include "ElaContentDialog.h"

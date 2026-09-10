@@ -4,6 +4,14 @@
 #include <QDebug>
 #include <QWidget>
 
+// Older Windows target settings may hide these constants in MinGW headers.
+#ifndef SM_CXPADDEDBORDER
+#define SM_CXPADDEDBORDER 92
+#endif
+#ifndef USER_DEFAULT_SCREEN_DPI
+#define USER_DEFAULT_SCREEN_DPI 96
+#endif
+
 ElaWinShadowHelper::ElaWinShadowHelper(QObject* parent)
     : QObject(parent)
 {

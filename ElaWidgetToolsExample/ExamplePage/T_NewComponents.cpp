@@ -1,4 +1,5 @@
 #include "T_NewComponents.h"
+#include <QDebug>
 
 #include "ElaCaptcha.h"
 #include "ElaCheckBox.h"
@@ -1298,7 +1299,7 @@ T_NewComponents::T_NewComponents(QWidget *parent)
 	ElaComboBox *qrEcLevel = new ElaComboBox(this);
 	qrEcLevel->addItems({"低 (7%)", "中 (15%)", "较高 (25%)", "高 (30%)"});
 	qrEcLevel->setCurrentIndex(1);
-	connect(qrEcLevel, &ElaComboBox::currentIndexChanged, this, [=](int index)
+	connect(qrEcLevel, QOverload<int>::of(&ElaComboBox::currentIndexChanged), this, [=](int index)
 	{
 		_qrCode->setErrorCorrectionLevel(static_cast<ElaQRCode::ErrorCorrectionLevel>(index));
 	});
@@ -1361,7 +1362,7 @@ T_NewComponents::T_NewComponents(QWidget *parent)
 	floatBtnLayout->addWidget(new ElaText("位置:", 13, this));
 	ElaComboBox *floatPosCombo = new ElaComboBox(this);
 	floatPosCombo->addItems({"右下", "左下", "右上", "左上"});
-	connect(floatPosCombo, &ElaComboBox::currentIndexChanged, this, [=](int index)
+	connect(floatPosCombo, QOverload<int>::of(&ElaComboBox::currentIndexChanged), this, [=](int index)
 	{
 		_floatButton->setPosition(static_cast<ElaFloatButton::Position>(index));
 	});
@@ -1411,7 +1412,7 @@ T_NewComponents::T_NewComponents(QWidget *parent)
 
 	ElaComboBox *matchModeCombo = new ElaComboBox(this);
 	matchModeCombo->addItems({"包含匹配", "前缀匹配", "后缀匹配", "正则表达式"});
-	connect(matchModeCombo, &ElaComboBox::currentIndexChanged, this, [=](int index)
+	connect(matchModeCombo, QOverload<int>::of(&ElaComboBox::currentIndexChanged), this, [=](int index)
 	{
 		_autoComplete->setMatchMode(static_cast<ElaAutoComplete::MatchMode>(index));
 	});
